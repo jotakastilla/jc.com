@@ -1,28 +1,70 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
-import { AudioImprovementDemo } from "./components/AudioImprovementDemo";
-import { TopicRequest } from "./components/TopicRequest";
-import { Footer } from "./components/Footer";
-import { CourseIntro } from "./components/CourseIntro";
-import { AccessGuide } from "./components/AccessGuide";
-import { MasterclassDetails } from "./components/MasterclassDetails";
 import { AccountNav } from "./components/AccountNav";
-import { AcademyPlatform } from "./components/AcademyPlatform";
-import { academyConfig } from "@/lib/academy-config";
+import { Footer } from "./components/Footer";
+import { WebinarSignup } from "./components/WebinarSignup";
+import styles from "./WebinarHome.module.css";
 
-export const metadata: Metadata = { title: "Aprende a crear, producir y hacer crecer tu podcast", description: "Formación práctica, recursos, herramientas y experiencias reales de estudio para crear, producir y hacer crecer tu podcast.", alternates: { canonical: "/" } };
+export const metadata: Metadata = {
+  title: "Webinar gratuito: IA aplicada al audio y vídeo",
+  description: "Descubre cómo aplicar la inteligencia artificial a la producción sonora y audiovisual. Apúntate gratis y conoce la nueva formación de Local Reset Academy prevista para enero de 2027.",
+  alternates: { canonical: "/" },
+  openGraph: { title: "IA aplicada al audio y vídeo | Local Reset Academy", description: "Webinar gratuito con Jonathan Castilla. Nueva formación práctica en enero de 2027." },
+};
 
 export default function Home() {
-  const upcomingEditions = academyConfig.upcomingEditions;
-  const course = { "@context": "https://schema.org", "@type": "Course", name: "Masterclass presencial de podcast", description: "Masterclass práctica de 10 horas sobre podcast, videopodcast, audio, edición y publicación en un estudio profesional de Madrid.", provider: { "@type": "EducationalOrganization", name: academyConfig.brandName, url: academyConfig.siteUrl }, instructor: { "@type": "Person", name: "Jonathan Castilla" }, offers: { "@type": "Offer", price: "390", priceCurrency: "EUR", availability: "https://schema.org/PreOrder", url: `${academyConfig.siteUrl}/premium` }, hasCourseInstance: { "@type": "CourseInstance", courseMode: "onsite", courseWorkload: "PT10H", location: { "@type": "Place", name: "Local Reset", address: { "@type": "PostalAddress", streetAddress: "San Restituto, 25", addressLocality: "Madrid", postalCode: "28039", addressCountry: "ES" } } } };
-  return <main className="shell"><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(course) }} />
-    <nav><Link className="brand" href="/">LOCAL RESET <i>ACADEMY</i></Link><span><Link href="#academy">Academy</Link><Link href="#biblioteca">Biblioteca</Link><Link href="#directos">Directos</Link><Link href="#masterclass">Webinar gratuito</Link><AccountNav /></span></nav>
-    <section className="hero academyHero"><div style={{ textAlign: "center" }}><small>LOCAL RESET ACADEMY</small><em>FORMACIÓN PRÁCTICA · DIRECTOS · RECURSOS · HERRAMIENTAS</em><h1 className="academyHeroTitle"><span>Crea, produce</span><span>y haz crecer</span><b>tu podcast</b></h1><p style={{ marginInline: "auto" }}>Academy nace dentro de un estudio profesional: aprende con procesos reales, recursos útiles y formación que evoluciona contigo.</p><div className="actions" style={{ justifyContent: "center" }}><Link className="btn" href="#biblioteca">Explorar Academy →</Link><Link className="textLink" href="#masterclass">Ver Masterclass presencial</Link></div></div><div className="signal"><header>REC ●　CAM 01　AUDIO　EDICIÓN</header><label>LOCAL RESET / CONTENIDO EN MOVIMIENTO</label><Link className="heroPostit" href="#masterclass"><span>MASTERCLASS</span><b>Octubre</b><em>Ver programa →</em></Link><AudioImprovementDemo /><footer><b>ACADEMY · ABIERTO, FREE Y PREMIUM</b><span>Aprende desde donde estés</span></footer></div></section>
-    <AcademyPlatform />
-    <AccessGuide />
-    <CourseIntro />
-    <MasterclassDetails />
-    <section id="proximas" className="library upcomingEdition"><div className="editionCopy"><div className="libraryHead"><div><small>PRÓXIMA EDICIÓN · 390 €</small><h2>¿Te vienes a<br /><b>la próxima?</b></h2></div></div><p className="libraryIntro">Estamos cerrando qué día de octubre será la próxima edición. Queda muy poco: apúntate gratis a la lista prioritaria y te avisaremos en cuanto lo confirmemos. Si te encaja, podrás pagar 50 € para reservar tu plaza.</p><aside className="editionStudio" style={{ backgroundImage: "linear-gradient(180deg, #0b0d1214 28%, #0b0d12e8 100%), url('/images/studio/grabacion-entrevista.png')" }}><small>LOCAL RESET / MADRID</small><b>Prueba y graba<br />en nuestro estudio</b><span>8 PLAZAS · ESTUDIO PROFESIONAL</span></aside></div><div className="editionRight"><aside className="editionVisual" style={{ backgroundImage: "linear-gradient(135deg, #0b0d12 0%, #0b0d1266 48%, #0b0d1214 100%), url('/images/editions/aula-mezcla.jpg')" }}><small>LOCAL RESET STUDIOS</small><b>Masterclass<br />presencial</b><span>10 HORAS · MADRID</span></aside><TopicRequest /></div></section>
-    <Footer />
-  </main>;
+  return (
+    <main className={`shell ${styles.home}`}>
+      <nav className={styles.nav}>
+        <Link className="brand" href="/">LOCAL RESET <i>ACADEMY</i></Link>
+        <span><Link href="/areas">Biblioteca</Link><Link href="#formacion">Formación</Link><Link className={styles.navCta} href="#inscripcion">Webinar gratuito</Link><AccountNav /></span>
+      </nav>
+      <section id="webinar" className={styles.hero}>
+        <div className={styles.intro}>
+          <div className={styles.eyebrow}><span /> WEBINAR GRATUITO · ONLINE</div>
+          <h1>La IA está cambiando la forma de <strong>crear audio y vídeo.</strong></h1>
+          <p>Descubre cómo utilizarla para producir mejor, explorar nuevas ideas y resolver tareas reales sin perder tu criterio creativo.</p>
+          <Link href="#inscripcion" className={styles.mobileCta}>Apuntarme gratis ↗</Link>
+          <div className={styles.host}><span>CON</span><b>Jonathan Castilla</b><span>Diseñador sonoro y productor audiovisual · Local Reset Studios</span></div>
+          <div className={styles.cover}>
+            <Image src="/images/studio/grabacion-jon.jpg" alt="Jonathan Castilla, en Local Reset Studios" fill sizes="(max-width: 760px) 100vw, 55vw" priority />
+            <div className={styles.coverLabel}><span>LOCAL RESET ACADEMY</span><b>De la idea al resultado.</b></div>
+          </div>
+        </div>
+        <aside id="inscripcion" className={styles.signup} aria-labelledby="signup-title">
+          <small>ACCESO GRATUITO</small>
+          <h2 id="signup-title">Quiero ver<br />el webinar.</h2>
+          <p>Estamos preparando el vídeo. Déjanos tus datos y te avisaremos cuando puedas verlo.</p>
+          <WebinarSignup />
+        </aside>
+      </section>
+
+      <section className={styles.topics} aria-labelledby="topics-title">
+        <h2 id="topics-title">Lo que vamos a explorar</h2>
+        <div className={styles.topicGrid}>
+          <article><h3>Voz y sonido</h3><p>Voces, efectos sonoros, música y nuevas posibilidades para producir audio.</p></article>
+          <article><h3>Imagen y vídeo</h3><p>De una idea a una pieza audiovisual, combinando herramientas de IA y edición.</p></article>
+          <article><h3>Tu forma de trabajar</h3><p>Cómo incorporar estas herramientas al día a día con criterio y sin complicarte.</p></article>
+        </div>
+      </section>
+
+      <section id="formacion" className={styles.january}>
+        <div>
+          <div className={styles.eyebrow}><span /> ENERO 2027</div>
+          <h2>En enero, <strong>damos el siguiente paso.</strong></h2>
+          <p>Estamos preparando una formación práctica en IA aplicada al audio y vídeo: contenidos grabados, ejemplos reales y recursos para que aprendas a tu ritmo.</p>
+          <p>El programa y las condiciones se anunciarán cuando estén definidos. Queremos que la formación responda a lo que realmente necesitas.</p>
+          <Link className={styles.secondaryCta} href="#inscripcion">Quiero estar al tanto <span aria-hidden="true">↗</span></Link>
+        </div>
+        <div className={styles.januaryImage}><Image src="/images/studio/rodaje-entrevista.png" alt="Rodaje de una entrevista en Local Reset Studios" fill sizes="(max-width: 760px) 100vw, 45vw" /></div>
+      </section>
+
+      <section id="academy" className={styles.library}>
+        <div id="biblioteca"><h2>Explora Academy</h2><p>Los recursos y guías que ya hemos publicado siguen disponibles.</p></div>
+        <Link href="/areas">Ver biblioteca →</Link>
+      </section>
+      <Footer />
+    </main>
+  );
 }
