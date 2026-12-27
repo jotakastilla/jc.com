@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import styles from "../WebinarHome.module.css";
+import { AcademyCatalog } from "./AcademyCatalog";
 
 const VIDEO = "ZENOMZoZJL8";
 
@@ -29,9 +30,10 @@ export function WebinarWatch() {
       </div>
       <a className={styles.watchFallback} href={`https://youtu.be/${VIDEO}`} target="_blank" rel="noreferrer">¿Problemas de reproducción? Ver en YouTube ↗</a>
       <aside className={styles.watchCourse}>
-        <div><div className={styles.eyebrow}><span /> ENERO 2027</div><h2>Esto es solo el principio.</h2><p>En enero estrenamos nuestra formación online de IA aplicada al audio y vídeo. Aprende a tu ritmo con vídeos grabados y ejemplos reales. También estamos valorando una jornada práctica en directo, presencial y online.</p><p>El programa, fechas y precio se comunicarán cuando estén definidos.</p></div>
+        <div><div className={styles.eyebrow}><span /> ENERO 2027</div><h2>Esto es solo el principio.</h2><p>En enero estamos preparando una primera formación con ponencias y práctica en directo, complementada con vídeos y recursos online. Descubre a continuación los contenidos que vamos a ir incorporando a Academy.</p><p>El programa y las fechas se comunicarán cuando estén definidos.</p></div>
         <a className={styles.watchButton} href="mailto:info@localreset.com?subject=Informaci%C3%B3n%20sobre%20la%20formaci%C3%B3n%20IA%20de%20enero">Quiero información sobre el curso ↗</a>
       </aside>
+      <AcademyCatalog compact />
     </section>
   );
 }

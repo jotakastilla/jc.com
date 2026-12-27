@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { AccountNav } from "./components/AccountNav";
 import { Footer } from "./components/Footer";
 import { WebinarSignup } from "./components/WebinarSignup";
+import { AcademyCatalog } from "./components/AcademyCatalog";
 import styles from "./WebinarHome.module.css";
 
 export const metadata: Metadata = {
@@ -21,7 +22,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(resource) }} />
       <nav className={styles.nav}>
         <Link className="brand" href="/">LOCAL RESET <i>ACADEMY</i></Link>
-        <span><Link href="/areas">Biblioteca</Link><Link href="#formacion">Formación</Link><Link className={styles.navCta} href="#inscripcion">Webinar gratuito</Link><AccountNav /></span>
+        <span><Link href="/areas">Biblioteca</Link><Link href="#catalogo">Formación</Link><Link className={styles.navCta} href="#inscripcion">Webinar gratuito</Link><AccountNav /></span>
       </nav>
       <section id="webinar" className={styles.hero}>
         <div className={styles.intro}>
@@ -43,33 +44,15 @@ export default function Home() {
         </aside>
       </section>
 
-      <section className={styles.topics} aria-labelledby="topics-title">
-        <h2 id="topics-title">Lo que vamos a explorar</h2>
-        <div className={styles.topicGrid}>
-          <article><h3>Voz y sonido</h3><p>Voces, efectos sonoros, música y nuevas posibilidades para producir audio.</p></article>
-          <article><h3>Imagen y vídeo</h3><p>De una idea a una pieza audiovisual, combinando herramientas de IA y edición.</p></article>
-          <article><h3>Tu forma de trabajar</h3><p>Cómo incorporar estas herramientas al día a día con criterio y sin complicarte.</p></article>
-        </div>
-      </section>
-
-      <section id="formacion" className={styles.january}>
-        <div>
-          <div className={styles.eyebrow}><span /> ENERO 2027</div>
-          <h2>Curso de IA para audio y vídeo: <strong>enero 2027.</strong></h2>
-          <p>En enero llega nuestra formación online en IA aplicada al audio y vídeo: lecciones grabadas, ejemplos reales y recursos para aprender a tu ritmo.</p>
-          <p>También estamos valorando una jornada intensiva de práctica en directo, con opción presencial en Local Reset Studios y participación online. Pronto anunciaremos el programa, fechas y condiciones.</p>
-          <Link className={styles.secondaryCta} href="#inscripcion">Acceder al webinar gratuito <span aria-hidden="true">↗</span></Link>
-        </div>
-        <div className={styles.januaryImage}><Image src="/images/studio/rodaje-entrevista.png" alt="Rodaje de una entrevista en Local Reset Studios" fill sizes="(max-width: 760px) 100vw, 45vw" /></div>
-      </section>
+      <AcademyCatalog />
 
       <section className={styles.topics} aria-labelledby="questions-title">
         <h2 id="questions-title">Preguntas sobre la formación en IA</h2>
         <div className={styles.faqGrid}>
-          <details><summary>¿A quién va dirigida?</summary><p>A profesionales del sonido, locutores, productores, podcasters, editores de vídeo y creadores de contenido que quieren entender cómo incorporar la IA a su trabajo.</p></details>
+          <details><summary>¿A quién va dirigida?</summary><p>A cualquier persona que quiera aprender a crear podcasts, audio, vídeo, contenido digital o incorporar la IA y la automatización a su trabajo, sin necesidad de conocimientos previos.</p></details>
           <details><summary>¿El webinar es gratuito?</summary><p>Sí. Puedes ver los 20 minutos completos al registrarte con tu nombre y correo, sin tarjeta ni contraseña.</p></details>
-          <details><summary>¿Cómo será la formación de enero?</summary><p>Estamos preparando formación online con vídeos grabados y ejemplos prácticos. También valoramos una jornada en directo con participación online y presencial en Madrid. El programa y las fechas se anunciarán cuando estén definidos.</p></details>
-          <details><summary>¿Cuánto costará el curso completo?</summary><p>El precio aún no está definido. Puedes indicar en el registro que quieres recibir información cuando anunciemos las condiciones.</p></details>
+          <details><summary>¿Cómo será la formación de enero?</summary><p>Estamos preparando una primera edición con hasta cuatro horas de formación práctica en directo y material online complementario. El programa, las fechas y las modalidades se anunciarán cuando estén definidos.</p></details>
+          <details><summary>¿Los contenidos del catálogo están disponibles?</summary><p>Son una muestra de lo que estamos preparando a partir de enero. El programa de la primera edición todavía no está cerrado. Puedes recibir las novedades al registrarte.</p></details>
         </div>
       </section>
 
