@@ -6,7 +6,7 @@ import { WebinarWatch } from "../components/WebinarWatch";
 import styles from "../WebinarHome.module.css";
 
 export const metadata: Metadata = {
-  title: "Ver webinar gratuito | Local Reset Academy",
+  title: "Ver webinar gratuito",
   robots: { index: false, follow: false },
 };
 

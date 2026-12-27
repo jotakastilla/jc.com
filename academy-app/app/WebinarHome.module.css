@@ -59,7 +59,7 @@
 .watch>p,.watchNotice,.watchEmpty p{color:var(--muted);line-height:1.55}
 .watchFrame{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid #ffffff24;border-radius:12px;background:#0b0d12;margin:1.6rem 0 .7rem}
 .watchFrame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.watchPlay{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(0deg,#0b0d12b0,#0b0d12aa),url('/images/studio/grabacion-jon.jpg') center/cover;border:0;color:#fff;cursor:pointer;font:inherit}
+.watchPlay{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(0deg,#0b0d12b0,#0b0d12aa),url('/images/studio/jonathan-webinar-ia.webp') center/cover;border:0;color:#fff;cursor:pointer;font:inherit}
 .watchPlay>span{display:grid;place-items:center;background:var(--accent);color:#17170d;border-radius:50%;width:clamp(48px,8vw,72px);height:clamp(48px,8vw,72px);font-size:clamp(18px,3vw,26px);padding-left:4px}
 .watchPlay>b{font-size:clamp(1rem,2.2vw,1.4rem)}
 .watchPlay>small{font-size:.72rem;color:#ddd;padding:0 12px;text-align:center}
@@ -72,3 +72,4 @@
 .watchEmpty{min-height:55vh;padding:4rem 0}
 
 .formNote a{color:var(--accent);text-underline-offset:2px}
+.faqGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.faqGrid details{border:1px solid #ffffff20;background:#12141a;padding:1.15rem;border-radius:9px}.faqGrid summary{font-weight:750;cursor:pointer;line-height:1.4}.faqGrid p{margin:.75rem 0 0;color:var(--muted);font-size:.92rem;line-height:1.6}.cover{display:block;color:#f5f3ef;text-decoration:none;cursor:pointer;aspect-ratio:16/9}.cover img{object-position:center 42%}.heroPlay{display:grid;place-items:center;position:absolute;z-index:2;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:var(--accent);color:#17170d;font-size:25px;padding-left:4px;box-shadow:0 6px 24px #0008;transition:scale .18s}.cover:hover .heroPlay{scale:1.08}.cover:focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:760px){.faqGrid{grid-template-columns:1fr}}
