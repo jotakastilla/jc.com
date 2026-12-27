@@ -35,7 +35,7 @@ export default function Home() {
         <aside id="inscripcion" className={styles.signup} aria-labelledby="signup-title">
           <small>ACCESO GRATUITO</small>
           <h2 id="signup-title">Quiero ver<br />el webinar.</h2>
-          <p>Estamos preparando el vídeo. Déjanos tus datos y te avisaremos cuando puedas verlo.</p>
+          <p>Déjanos tus datos y accede ahora al webinar completo. Puedes verlo a tu ritmo, gratis.</p>
           <WebinarSignup />
         </aside>
       </section>
@@ -53,9 +53,9 @@ export default function Home() {
         <div>
           <div className={styles.eyebrow}><span /> ENERO 2027</div>
           <h2>En enero, <strong>damos el siguiente paso.</strong></h2>
-          <p>Estamos preparando una formación práctica en IA aplicada al audio y vídeo: contenidos grabados, ejemplos reales y recursos para que aprendas a tu ritmo.</p>
-          <p>El programa y las condiciones se anunciarán cuando estén definidos. Queremos que la formación responda a lo que realmente necesitas.</p>
-          <Link className={styles.secondaryCta} href="#inscripcion">Quiero estar al tanto <span aria-hidden="true">↗</span></Link>
+          <p>En enero llega nuestra formación online en IA aplicada al audio y vídeo: lecciones grabadas, ejemplos reales y recursos para aprender a tu ritmo.</p>
+          <p>También estamos valorando una jornada intensiva de práctica en directo, con opción presencial en Local Reset Studios y participación online. Pronto anunciaremos el programa, fechas y condiciones.</p>
+          <Link className={styles.secondaryCta} href="#inscripcion">Acceder al webinar gratuito <span aria-hidden="true">↗</span></Link>
         </div>
         <div className={styles.januaryImage}><Image src="/images/studio/rodaje-entrevista.png" alt="Rodaje de una entrevista en Local Reset Studios" fill sizes="(max-width: 760px) 100vw, 45vw" /></div>
       </section>

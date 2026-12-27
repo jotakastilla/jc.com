@@ -46,6 +46,7 @@ export function WebinarSignup() {
         return;
       }
       setSuccess(true);
+      try { window.localStorage.setItem("local-reset-webinar-access", "1"); window.location.assign("/webinar"); } catch { /* The confirmation below still provides an access link. */ }
     } catch {
       setError("No hemos podido conectar. Comprueba tu conexión e inténtalo de nuevo.");
     } finally {
@@ -53,7 +54,7 @@ export function WebinarSignup() {
     }
   }
 
-  if (success) return <div className={styles.success} role="status"><span>✓ INSCRIPCIÓN RECIBIDA</span><h3>¡Ya estás en la lista!</h3><p>Te avisaremos por correo cuando esté disponible el webinar gratuito.</p></div>;
+  if (success) return <div className={styles.success} role="status"><span>✓ INSCRIPCIÓN RECIBIDA</span><h3>¡Ya estás en la lista!</h3><p>Tu inscripción está guardada. Ya puedes ver el webinar completo.</p><a className="btn" href="https://youtu.be/ZENOMZoZJL8" target="_blank" rel="noreferrer">Ver webinar gratuito →</a></div>;
 
   return (
     <form className={styles.form} onSubmit={submit}>
@@ -61,11 +62,11 @@ export function WebinarSignup() {
       <label>Correo electrónico<input name="email" type="email" autoComplete="email" placeholder="tu@email.com" maxLength={254} required /></label>
       <label>¿Qué te interesa aprender? <span>(opcional)</span><select name="interest" defaultValue=""><option value="">Elige una opción</option>{interests.map(([value, name]) => <option key={value} value={value}>{name}</option>)}</select></label>
       <div className={styles.honeypot} aria-hidden="true"><label>Deja este campo vacío<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
-      <label className={styles.check}><input name="webinar_consent" type="checkbox" required /><span>Acepto que Local Reset me contacte para enviarme el acceso al webinar. He leído la <a href="https://www.localreset.com/politica-de-privacidad.html" target="_blank" rel="noreferrer">política de privacidad</a>.</span></label>
+      <label className={styles.check}><input name="webinar_consent" type="checkbox" required /><span>Acepto que Local Reset gestione mis datos para darme acceso al webinar. He leído la <a href="https://www.localreset.com/politica-de-privacidad.html" target="_blank" rel="noreferrer">política de privacidad</a>.</span></label>
       <label className={styles.check}><input name="course_updates" type="checkbox" /><span>También quiero recibir información sobre la formación de enero.</span></label>
       {error && <p className={styles.error} role="alert">{error}</p>}
-      <button type="submit" disabled={loading}>{loading ? "Guardando inscripción…" : "Apuntarme gratis"} <span aria-hidden="true">↗</span></button>
-      <p className={styles.formNote}>Sin contraseña, sin pago y sin compromiso.</p>
+      <button type="submit" disabled={loading}>{loading ? "Guardando inscripción…" : "Ver webinar gratis"} <span aria-hidden="true">↗</span></button>
+      <p className={styles.formNote}>Sin contraseña, sin pago y sin compromiso. <a href="/webinar">Ya me he inscrito</a></p>
     </form>
   );
 }
