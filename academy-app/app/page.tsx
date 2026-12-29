@@ -6,6 +6,7 @@ import { Footer } from "./components/Footer";
 import { WebinarSignup } from "./components/WebinarSignup";
 import { WebinarPixel } from "./components/WebinarPixel";
 import { AcademyCatalog } from "./components/AcademyCatalog";
+import { freeArticleSlugs, lessons } from "@/lib/content";
 import styles from "./WebinarHome.module.css";
 
 export const metadata: Metadata = {
@@ -58,8 +59,9 @@ export default function Home() {
       </section>
 
       <section id="academy" className={styles.library}>
-        <div id="biblioteca"><h2>Explora Academy</h2><p>Los recursos y guías que ya hemos publicado siguen disponibles.</p></div>
+        <div id="biblioteca"><h2>Guías gratuitas para crear tu podcast</h2><p>Aprende desde la primera idea hasta la publicación. Lee las guías completas sin registrarte.</p></div>
         <Link href="/areas">Ver biblioteca →</Link>
+        <ul className={styles.guideLinks}>{freeArticleSlugs.map((slug) => { const guide = lessons.find((item) => item.slug === slug); return guide ? <li key={slug}><Link href={`/contenidos/${slug}`}>{guide.title} <span aria-hidden="true">→</span></Link></li> : null; })}</ul>
       </section>
       <Footer />
       <WebinarPixel />
