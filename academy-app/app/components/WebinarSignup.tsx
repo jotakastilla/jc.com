@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase/client";
 import styles from "../WebinarHome.module.css";
+import { markWebinarRegistration } from "./WebinarPixel";
 
 const interests = [
   ["audio", "Música, efectos y edición de audio"],
@@ -45,6 +46,7 @@ export function WebinarSignup() {
         setError("No hemos podido guardar tu inscripción. Inténtalo de nuevo o escríbenos a info@localreset.com.");
         return;
       }
+      markWebinarRegistration();
       setSuccess(true);
       try { window.localStorage.setItem("local-reset-webinar-access", "1"); window.location.assign("/webinar"); } catch { /* The confirmation below still provides an access link. */ }
     } catch {

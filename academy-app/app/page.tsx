@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { AccountNav } from "./components/AccountNav";
 import { Footer } from "./components/Footer";
 import { WebinarSignup } from "./components/WebinarSignup";
+import { WebinarPixel } from "./components/WebinarPixel";
 import { AcademyCatalog } from "./components/AcademyCatalog";
 import styles from "./WebinarHome.module.css";
 
@@ -61,6 +62,7 @@ export default function Home() {
         <Link href="/areas">Ver biblioteca →</Link>
       </section>
       <Footer />
+      <WebinarPixel />
     </main>
   );
 }
