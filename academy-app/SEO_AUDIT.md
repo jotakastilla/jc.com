@@ -209,3 +209,11 @@ Se ha comprobado HTTP/metadata de la portada y las tres landings prioritarias. E
 - `/viralia/viralia-2026-05-22-21-06`
 - `/viralia/viralia-2026-05-22-17-21`
 - `/viralia/viralia-2026-05-22-17-20`
+
+## Correcciones preparadas y pruebas locales (30/12)
+- Metadatos de portada y biblioteca; canonical del validador; FAQ de IA con enlaces a guías existentes. Se preservan diseño/CSS, formulario, pixel, checkout, y componentes de permisos.
+- Extractos de hasta tres secciones de las 11 guías gratuitas: entre aprox. 151 y 268 palabras visibles en HTML (antes: 43–59). El resto y los pasos prácticos conservan la puerta de registro existente. Esto mejora contenido rastreable sin quitar la captación; no es una corrección de los controles de autorización.
+- Noindex en acceso/recuperación/pago, sesiones sin programación y módulos informativos antiguos. Corrección de 404 y destinos de navegación obsoletos. No se eliminan rutas.
+- Protección extra con X-Robots-Tag únicamente cuando VERCEL_ENV=preview. El dominio público mantiene indexación normal.
+- `npm ci` y `npm run build` OK usando Next.js 16.1.1; TypeScript y 52 páginas generadas. Comprobación HTTP de la compilación local: 17 URLs del sitemap 200 e indexables, canonical presentes, 11 rutas noindex, dos URLs inexistentes 404 y campos de captación presentes. Compilación con VERCEL_ENV=preview: cabecera X-Robots-Tag noindex, nofollow confirmada. Script GET-only repetible en `scripts/seo-smoke.mjs`: ejecutado con resultado OK.
+- Limitaciones: se descargó el código real sin todos los binarios públicos; no se ha verificado el diseño en navegador ni los Core Web Vitals. La prueba E2E del formulario con backend ficticio se intentó, pero el entorno no dispone de Chromium ejecutable y no pudo descargarse. No se ha registrado a nadie en Supabase ni Brevo de producción. Revisar formulario real, sincronización Brevo, UTMs, consentimiento publicitario, acceso y permisos antes del merge. El estado de la preview remota deberá verificarse sobre el commit final.
