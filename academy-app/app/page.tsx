@@ -9,8 +9,8 @@ import { AcademyCatalog } from "./components/AcademyCatalog";
 import styles from "./WebinarHome.module.css";
 
 export const metadata: Metadata = {
-  title: { absolute: "Curso de IA para audio y vídeo online | Local Reset Academy" },
-  description: "Formación práctica en inteligencia artificial para audio, vídeo, locución y producción audiovisual. Accede al webinar gratuito con Jonathan Castilla y descubre el curso online de enero de 2027.",
+  title: { absolute: "Formación en audio, vídeo e IA | Local Reset Academy" },
+  description: "Formación práctica en inteligencia artificial, producción sonora, locución, pódcast y vídeo. Accede al webinar gratuito de IA con Jonathan Castilla.",
   alternates: { canonical: "/" },
   openGraph: { type: "website", locale: "es_ES", url: "https://academy.localreset.com/", siteName: "Local Reset Academy", title: "Formación en IA para audio y vídeo | Local Reset Academy", description: "Webinar gratuito con Jonathan Castilla. Descubre la formación online de enero de 2027." },
   twitter: { card: "summary_large_image", title: "Formación en IA para audio y vídeo", description: "Webinar gratuito con Jonathan Castilla. Formación online en enero de 2027." },
