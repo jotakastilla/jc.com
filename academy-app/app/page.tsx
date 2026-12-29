@@ -9,8 +9,8 @@ import { AcademyCatalog } from "./components/AcademyCatalog";
 import styles from "./WebinarHome.module.css";
 
 export const metadata: Metadata = {
-  title: { absolute: "Curso de IA para audio y vídeo online | Local Reset Academy" },
-  description: "Formación práctica en inteligencia artificial para audio, vídeo, locución y producción audiovisual. Accede al webinar gratuito con Jonathan Castilla y descubre el curso online de enero de 2027.",
+  title: { absolute: "Formación en audio, vídeo e IA | Local Reset Academy" },
+  description: "Formación práctica en inteligencia artificial, producción sonora, locución, pódcast y vídeo. Accede al webinar gratuito de IA con Jonathan Castilla.",
   alternates: { canonical: "/" },
   openGraph: { type: "website", locale: "es_ES", url: "https://academy.localreset.com/", siteName: "Local Reset Academy", title: "Formación en IA para audio y vídeo | Local Reset Academy", description: "Webinar gratuito con Jonathan Castilla. Descubre la formación online de enero de 2027." },
   twitter: { card: "summary_large_image", title: "Formación en IA para audio y vídeo", description: "Webinar gratuito con Jonathan Castilla. Formación online en enero de 2027." },
@@ -52,6 +52,8 @@ export default function Home() {
         <div className={styles.faqGrid}>
           <details><summary>¿A quién va dirigida?</summary><p>A cualquier persona que quiera aprender a crear podcasts, audio, vídeo, contenido digital o incorporar la IA y la automatización a su trabajo, sin necesidad de conocimientos previos.</p></details>
           <details><summary>¿El webinar es gratuito?</summary><p>Sí. Puedes ver los 20 minutos completos al registrarte con tu nombre y correo, sin tarjeta ni contraseña.</p></details>
+          <details><summary>¿Cómo puedo utilizar la inteligencia artificial en mi podcast?</summary><p>Empieza por una tarea concreta: definir el tema, organizar bloques o preparar preguntas. Usa la IA como apoyo y revisa el resultado con tus propias ideas y tu forma de hablar. Consulta la <Link href="/contenidos/ia-para-podcast">guía de IA para preparar tu podcast</Link> en la biblioteca de Academy.</p></details>
+          <details><summary>¿Qué relación tiene la IA con la locución y el sonido?</summary><p>La inteligencia artificial permite explorar nuevas formas de producir voz, música, efectos y edición de audio. El webinar introduce estas posibilidades; la clonación de voz, el doblaje y otras aplicaciones forman parte de las áreas de formación que estamos preparando, no de cursos ya disponibles. Visita también los <Link href="/areas#audio">recursos de audio y locución</Link>.</p></details>
           <details><summary>¿Cómo será la formación de enero?</summary><p>Estamos preparando una primera edición con hasta cuatro horas de formación práctica en directo y material online complementario. El programa, las fechas y las modalidades se anunciarán cuando estén definidos.</p></details>
           <details><summary>¿Los contenidos del catálogo están disponibles?</summary><p>Son una muestra de lo que estamos preparando a partir de enero. El programa de la primera edición todavía no está cerrado. Puedes recibir las novedades al registrarte.</p></details>
         </div>

@@ -1,4 +1,11 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Iniciar sesión",
+  description: "Accede a tu perfil de Local Reset Academy.",
+  robots: { index: false, follow: true },
+};
 import { LoginForm } from "../components/LoginForm";
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ returnTo?: string }> }) {

@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
-import { academyConfig } from "@/lib/academy-config";
 import { freeArticleSlugs } from "@/lib/content";
 
-const url = (path: string) => new URL(path, academyConfig.siteUrl).toString();
+const url = (path: string) => new URL(path, "https://academy.localreset.com").toString();
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
