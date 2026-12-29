@@ -1,4 +1,11 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Guías y recursos gratuitos de podcast, audio, vídeo e IA",
+  description: "Biblioteca de Local Reset Academy: aprende a crear un podcast desde cero, grabar con el móvil, elegir micrófonos, editar audio y publicar tus episodios.",
+  alternates: { canonical: "/areas" },
+};
 import styles from "./AreasPage.module.css";
 import { learningAreas, lessons, lessonArea } from "@/lib/content";
 
