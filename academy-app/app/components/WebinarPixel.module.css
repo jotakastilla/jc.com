@@ -1,0 +1,11 @@
+.preferences{display:flex;justify-content:center;padding:0.4rem 1rem 1.2rem}
+.preferences button{font:inherit;font-size:.8rem;color:inherit;background:transparent;border:0;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.banner{position:fixed;left:1rem;bottom:1rem;z-index:1000;width:min(28rem,calc(100vw - 2rem));box-sizing:border-box;padding:1rem;border:1px solid #d5d5d5;border-radius:12px;background:#fff;color:#161616;box-shadow:0 6px 35px #0005;font-size:.85rem;line-height:1.45}
+.banner h2{margin:0 0 .45rem;font-size:1rem;line-height:1.2;color:#161616}
+.banner p{margin:0 0 .65rem;color:#333}
+.banner a{color:#333;text-decoration:underline;text-underline-offset:.12em}
+.actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.actions button{flex:1 1 9rem;min-height:44px;background:#1a1a1a;border:1px solid #1a1a1a;color:#fff;border-radius:6px;padding:.55rem .65rem;font:inherit;font-weight:600;cursor:pointer}
+.actions button:hover{background:#383838}
+.actions button:focus-visible,.preferences button:focus-visible{outline:2px solid #26874e;outline-offset:3px}
+@media(max-width:480px){.banner{left:.65rem;bottom:.65rem;width:calc(100vw - 1.3rem);padding:.8rem}.banner p{font-size:.77rem}.actions button{font-size:.8rem}}
