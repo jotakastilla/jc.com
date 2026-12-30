@@ -7,6 +7,10 @@ alter table public.webinar_registrations
   add column if not exists utm_medium text check (utm_medium is null or utm_medium ~ '^[a-z0-9][a-z0-9._-]{0,79}$'),
   add column if not exists utm_campaign text check (utm_campaign is null or utm_campaign ~ '^[a-z0-9][a-z0-9._-]{0,79}$'),
   add column if not exists utm_content text check (utm_content is null or utm_content ~ '^[a-z0-9][a-z0-9._-]{0,79}$');
+-- Existing registration roles have column-level INSERT, not table-level access.
+-- Extend INSERT to these four optional labels only; never grant SELECT.
+grant insert (utm_source, utm_medium, utm_campaign, utm_content)
+  on public.webinar_registrations to anon, authenticated;
 notify pgrst, 'reload schema';
 commit;
 
