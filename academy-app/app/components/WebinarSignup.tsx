@@ -9,10 +9,42 @@ const interests = [
   ["audio", "Música, efectos y edición de audio"],
   ["voz", "Voces, locución y doblaje"],
   ["video", "Imagen y vídeo con IA"],
-  ["workflow", "Automatizar mi producción"],
+  ["workflow", "Agentes y automatización"],
   ["todo", "Un poco de todo"],
   ["otro", "Otro"],
 ];
+
+
+// Keep attribution limited to campaign labels and known referring services.
+// Never store a full referrer URL or any query parameter other than these labels.
+function campaignLabel(value: string | null) {
+  const clean = value?.trim().toLowerCase();
+  return clean && /^[a-z0-9][a-z0-9._-]{0,79}$/.test(clean) ? clean : null;
+}
+
+function webinarAttribution() {
+  const params = new URLSearchParams(window.location.search);
+  let source = campaignLabel(params.get("utm_source"));
+  if (!source && document.referrer) {
+    try {
+      const host = new URL(document.referrer).hostname.toLowerCase();
+      const matches = (domain: string) => host === domain || host.endsWith("." + domain);
+      if (matches("linkedin.com") || matches("lnkd.in")) source = "linkedin";
+      else if (matches("instagram.com")) source = "instagram";
+      else if (matches("facebook.com") || matches("fb.com")) source = "facebook";
+      else if (matches("vocolia.com")) source = "vocolia";
+      else if (matches("localreset.com") && host !== window.location.hostname) source = "localreset";
+      else if (matches("youtube.com") || matches("youtu.be")) source = "youtube";
+      else if (matches("google.com") || matches("google.es")) source = "google";
+    } catch { /* Missing or invalid referrer is unattributed. */ }
+  }
+  return {
+    utm_source: source,
+    utm_medium: campaignLabel(params.get("utm_medium")),
+    utm_campaign: campaignLabel(params.get("utm_campaign")),
+    utm_content: campaignLabel(params.get("utm_content")),
+  };
+}
 
 export function WebinarSignup() {
   const [loading, setLoading] = useState(false);
@@ -41,6 +73,7 @@ export function WebinarSignup() {
       const { error: insertError } = await supabase.from("webinar_registrations").insert({
         name, email, interest: interests.some(([value]) => value === interest) ? interest : null,
         webinar_consent: consent, course_updates: data.get("course_updates") === "on",
+        ...webinarAttribution(),
       });
       if (insertError) {
         setError("No hemos podido guardar tu inscripción. Inténtalo de nuevo o escríbenos a info@localreset.com.");
@@ -68,7 +101,7 @@ export function WebinarSignup() {
       <label className={styles.check}><input name="course_updates" type="checkbox" /><span>También quiero recibir información sobre la formación de enero.</span></label>
       {error && <p className={styles.error} role="alert">{error}</p>}
       <button type="submit" disabled={loading}>{loading ? "Guardando inscripción…" : "Ver webinar gratis"} <span aria-hidden="true">↗</span></button>
-      <p className={styles.formNote}>Sin contraseña, sin pago y sin compromiso. <a href="/webinar">Ya me he inscrito</a></p>
+      <p className={styles.formNote}>Sin contraseña, sin pago y sin compromiso. Registramos el canal de procedencia, cuando está disponible, para medir la difusión. <a href="/webinar">Ya me he inscrito</a></p>
     </form>
   );
 }
