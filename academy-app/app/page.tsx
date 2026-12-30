@@ -28,8 +28,8 @@ export default function Home() {
       <section id="webinar" className={styles.hero}>
         <div className={styles.intro}>
           <div className={styles.eyebrow}><span /> WEBINAR GRATUITO · ONLINE</div>
-          <h1>Aprende a producir <strong>audio y vídeo con IA.</strong></h1>
-          <p>Descubre cómo aplicar la inteligencia artificial a la producción sonora y audiovisual: voz, música, edición, imagen y vídeo. Una formación pensada para profesionales y creadores que quieren producir mejor sin perder su criterio creativo.</p>
+          <h1>Aprende a crear y <strong>automatizar con IA.</strong></h1>
+          <p>Aplica la inteligencia artificial a proyectos reales: contenidos, audio, vídeo, agentes y automatización. Empieza con nuestro webinar gratuito y descubre la formación práctica que estamos preparando.</p>
           <Link href="#inscripcion" className={styles.mobileCta}>Apuntarme gratis ↗</Link>
           <div className={styles.host}><span>CON</span><b>Jonathan Castilla</b><span>Diseñador sonoro y productor audiovisual · Local Reset Studios</span></div>
           <Link href="#inscripcion" className={styles.cover} aria-label="Ver el webinar gratuito: completa primero el registro">
